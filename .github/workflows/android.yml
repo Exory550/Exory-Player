@@ -1,6 +1,7 @@
 name: Android CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [ dev ]
   pull_request:
@@ -32,3 +33,8 @@ jobs:
       - uses: gradle/gradle-build-action@v2
       - name: Build
         run: ./gradlew app:assemble
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exory-player-debug
+          path: app/build/outputs/apk/debug/*.apk
