@@ -86,6 +86,6 @@ open class BugReportActivity : AbsThemeActivity() {
 
     companion object {
         private const val ISSUE_TRACKER_LINK =
-            "https://github.com/MuntashirAkon/Metro/issues/new"
+            "https://github.com/Exory550/Exory-Player/issues/new"
     }
 }

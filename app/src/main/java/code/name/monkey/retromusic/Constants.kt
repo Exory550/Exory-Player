@@ -19,11 +19,11 @@ import android.provider.MediaStore
 
 object Constants {
     const val TRANSLATE = "https://crowdin.com/project/retromusicplayer"
-    const val GITHUB_PROJECT = "https://github.com/MuntashirAkon/Metro"
+    const val GITHUB_PROJECT = "https://github.com/Exory550/Exory-Player"
     const val TELEGRAM_CHANGE_LOG = "https://t.me/AppManagerChannel"
     const val USER_PROFILE = "profile.jpg"
     const val USER_BANNER = "banner.jpg"
-    const val FAQ_LINK = "https://github.com/MuntashirAkon/Metro/blob/master/FAQ.md"
+    const val FAQ_LINK = "https://github.com/Exory550/Exory-Player/blob/dev/FAQ.md"
 
     const val IS_MUSIC =
         MediaStore.Audio.AudioColumns.IS_MUSIC + "=1" + " AND " + MediaStore.Audio.AudioColumns.TITLE + " != ''"
