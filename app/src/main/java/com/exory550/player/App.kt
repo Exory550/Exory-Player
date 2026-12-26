@@ -41,7 +41,7 @@ class App : Application() {
         // default theme
         if (!ThemeStore.isConfigured(this, 3)) {
             ThemeStore.editTheme(this)
-                .accentColorRes(com.exory550.themehelper.R.color.md_deep_purple_A200)
+                .accentColor(android.graphics.Color.parseColor("#2F80ED"))
                 .coloredNavigationBar(true)
                 .commit()
         }
