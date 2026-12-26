@@ -38,3 +38,8 @@ jobs:
         with:
           name: exory-player-debug
           path: app/build/outputs/apk/debug/*.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exory-player-release
+          path: app/build/outputs/apk/release/*.apk
