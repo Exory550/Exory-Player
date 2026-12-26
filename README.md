@@ -14,6 +14,11 @@
 - Light, dark and black themes, accent colors and Material You
 - Follows the system language
 
+## Download
+
+- [GitHub Releases](https://github.com/Exory550/Exory-Player/releases)
+- Obtainium: tap **Add App** and paste `https://github.com/Exory550/Exory-Player`
+
 ## Build
 
 ```bash
