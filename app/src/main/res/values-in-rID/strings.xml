@@ -185,7 +185,7 @@
     <string name="flat">Datar</string>
     <string name="folders">Folder</string>
     <string name="follow_system">Ikuti sistem</string>
-    <string name="for_you">Untukmu</string>
+    <string name="for_you">Beranda</string>
     <string name="free">Gratis</string>
     <string name="full">Penuh</string>
     <string name="full_card">Kartu penuh</string>
@@ -545,7 +545,7 @@
     <string name="web_search">Pencarian web</string>
     <string name="website">Situs web</string>
     <string name="website_summary">Lihat situs web kami</string>
-    <string name="welcome">Selamat datang,</string>
+    <string name="welcome">Halo,</string>
     <string name="what_do_you_want_to_share">Apa yang ingin Anda bagikan?</string>
     <string name="whats_new">Apa yang baru</string>
     <string name="window">Jendela</string>
