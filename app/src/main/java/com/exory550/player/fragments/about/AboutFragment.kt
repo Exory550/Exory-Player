@@ -77,7 +77,7 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener {
             R.id.appTranslation -> openUrl(Constants.TRANSLATE)
             R.id.appRate -> openUrl(Constants.RATE_ON_GOOGLE_PLAY)
             R.id.appShare -> shareApp()
-            R.id.donateLink -> NavigationUtil.goToSupportDevelopment(requireActivity())
+            R.id.donateLink -> openUrl(Constants.DONATE)
             R.id.twitterLink -> openUrl(Constants.APP_TWITTER_LINK)
             R.id.changelog -> NavigationUtil.gotoWhatNews(requireActivity())
             R.id.openSource -> NavigationUtil.goToOpenSource(requireActivity())
@@ -100,13 +100,7 @@ class AboutFragment : Fragment(R.layout.fragment_about), View.OnClickListener {
     private fun shareApp() {
         ShareCompat.IntentBuilder(requireActivity()).setType("text/plain")
             .setChooserTitle(R.string.share_app)
-            .setText(
-                String.format(
-                    java.util.Locale.getDefault(),
-                    getString(R.string.app_share),
-                    requireActivity().packageName
-                )
-            )
+            .setText("Exory Player: ${Constants.GITHUB_PROJECT}/releases")
             .startChooser()
     }
 

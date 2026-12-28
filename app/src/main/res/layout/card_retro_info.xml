@@ -72,7 +72,6 @@
 
         <com.exory550.player.views.ListItemView
             android:id="@+id/donateLink"
-        android:visibility="gone"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             app:layout_constrainedWidth="true"

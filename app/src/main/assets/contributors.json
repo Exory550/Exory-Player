@@ -1,44 +1,14 @@
 [
   {
-    "name": "Hemanth Savarala",
-    "summary": "Lead Developer & Designer",
-    "link": "https://github.com/h4h13",
+    "name": "Exory550",
+    "summary": "Developer of Exory Player",
+    "link": "https://github.com/Exory550",
+    "image": "exory.png"
+  },
+  {
+    "name": "Retro Music Player",
+    "summary": "Original app by Hemanth Savarala and contributors",
+    "link": "https://github.com/RetroMusicPlayer/RetroMusicPlayer",
     "image": "hemanth.jpg"
-  },
-  {
-    "name": "Prathamesh More",
-    "summary": "Developer",
-    "link": "https://prathameshmm02.github.io",
-    "image": "pratham.jpg"
-  },
-  {
-    "name": "Thomas Möller",
-    "summary": "Developer",
-    "link": "https://github.com/tomaThomas",
-    "image": "tomaThomas.png"
-  },
-  {
-    "name": "Daksh P. Jain",
-    "summary": "Website & GitHub Maintainer",
-    "link": "https://daksh.eu.org",
-    "image": "daksh.png"
-  },
-  {
-    "name": "Milind Goel",
-    "summary": "Support Representative & Moderator",
-    "link": "https://milindgoel.vercel.app",
-    "image": "milind.png"
-  },
-  {
-    "name": "Lennart Glamann",
-    "summary": "Play Store Banner & Images",
-    "link": "https://telegram.me/FlixbusLennart",
-    "image": "lenny.jpg"
-  },
-  {
-    "name": "Haythem Gataa",
-    "summary": "App Logo & Banners",
-    "link": "https://dribbble.com/haythemgataa",
-    "image": "haythem.jpg"
   }
 ]

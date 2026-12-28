@@ -21,6 +21,7 @@ object Constants {
     const val RATE_ON_GOOGLE_PLAY =
         "https://github.com/Exory550/Exory-Player/releases"
     const val TRANSLATE = "https://crowdin.com/project/retromusicplayer"
+    const val DONATE = "https://saweria.co/exory"
     const val WEBSITE = "https://exoryapp.wordpress.com"
     const val GITHUB_PROJECT = "https://github.com/Exory550/Exory-Player"
     const val TELEGRAM_CHANGE_LOG = "https://github.com/Exory550/Exory-Player/releases"
