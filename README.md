@@ -39,6 +39,10 @@ Exory Player is a modified version of [Retro Music Player](https://github.com/Re
 
 Parts of this project were developed with help from Claude, an AI assistant by Anthropic.
 
+## Development
+
+Parts of this app were developed with the help of Claude, an AI assistant by Anthropic. Changes are tested by the maintainer.
+
 ## License
 
 [GPL-3.0](LICENSE.md)
