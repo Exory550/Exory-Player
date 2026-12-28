@@ -102,7 +102,7 @@ class PermissionActivity : AbsMusicServiceActivity() {
         val appName =
             getString(
                 R.string.message_welcome,
-                "<b>Exory <span  style='color:$hexColor';>Music</span></b>"
+                "<b>Exory <span  style='color:$hexColor';>Player</span></b>"
             )
                 .parseAsHtml()
         binding.appNameText.text = appName
