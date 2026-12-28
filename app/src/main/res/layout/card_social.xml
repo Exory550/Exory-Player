@@ -11,7 +11,7 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <code.name.monkey.appthemehelper.common.views.ATEAccentTextView
+        <com.exory550.themehelper.common.views.ATEAccentTextView
             android:id="@+id/sb3"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -28,7 +28,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <code.name.monkey.retromusic.views.ListItemView
+        <com.exory550.player.views.ListItemView
             android:id="@+id/websiteLink"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -41,8 +41,9 @@
             app:listItemSummary="@string/website_summary"
             app:listItemTitle="@string/website" />
 
-        <code.name.monkey.retromusic.views.ListItemView
+        <com.exory550.player.views.ListItemView
             android:id="@+id/pinterestLink"
+        android:visibility="gone"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             app:layout_constrainedWidth="true"
@@ -54,8 +55,9 @@
             app:listItemSummary="@string/pinterest_page_summary"
             app:listItemTitle="@string/pinterest_page" />
 
-        <code.name.monkey.retromusic.views.ListItemView
+        <com.exory550.player.views.ListItemView
             android:id="@+id/twitterLink"
+        android:visibility="gone"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             app:layout_constrainedWidth="true"
@@ -67,8 +69,9 @@
             app:listItemSummary="@string/twitter_page_summary"
             app:listItemTitle="@string/twitter_page" />
 
-        <code.name.monkey.retromusic.views.ListItemView
+        <com.exory550.player.views.ListItemView
             android:id="@+id/telegramLink"
+        android:visibility="gone"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             app:layout_constrainedWidth="true"

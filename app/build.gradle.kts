@@ -10,7 +10,7 @@ plugins {
 
 android {
     compileSdk = 36
-    namespace = "code.name.monkey.retromusic"
+    namespace = "com.exory550.player"
 
     defaultConfig {
         minSdk = 24
@@ -21,8 +21,8 @@ android {
         }
 
         applicationId = namespace
-        versionCode = 10703
-        versionName = "7.0.3"
+        versionCode = 2
+        versionName = "2.0.0"
 
         buildConfigField("String", "GOOGLE_PLAY_LICENSING_KEY", "\"${getProperty(getProperties("../public.properties"), "GOOGLE_PLAY_LICENSE_KEY")}\"")
     }
@@ -46,7 +46,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = theSigningConfig
+            signingConfig = if (signingProperties != null) theSigningConfig else null
         }
         getByName("debug") {
             signingConfig = theSigningConfig
@@ -57,9 +57,6 @@ android {
 
     flavorDimensions += "version"
     productFlavors {
-        create("normal") {
-            dimension = "version"
-        }
         create("fdroid") {
             dimension = "version"
         }
@@ -112,10 +109,6 @@ dependencies {
     implementation(libs.androidx.palette.ktx)
 
     implementation(libs.androidx.mediarouter)
-    //Cast Dependencies
-    "normalImplementation"(libs.google.play.services.cast.framework)
-    //WebServer by NanoHttpd
-    "normalImplementation"(libs.nanohttpd)
 
     implementation(libs.androidx.navigation.runtime.ktx)
     implementation(libs.androidx.navigation.fragment.ktx)
@@ -131,8 +124,6 @@ dependencies {
 
     implementation(libs.androidx.core.splashscreen)
 
-    "normalImplementation"(libs.google.feature.delivery)
-    "normalImplementation"(libs.google.play.review)
 
     implementation(libs.android.material)
 
