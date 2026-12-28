@@ -326,7 +326,7 @@ object PreferenceUtil {
     val isIgnoreMediaStoreArtwork
         get() = sharedPreferences.getBoolean(
             IGNORE_MEDIA_STORE_ARTWORK,
-            false
+            true
         )
 
     val isVolumeVisibilityMode
