@@ -41,3 +41,8 @@ app/normal/release/
 /app/release/
 
 .kotlin
+
+*.jks
+*.keystore
+*.p12
+keystore.properties
