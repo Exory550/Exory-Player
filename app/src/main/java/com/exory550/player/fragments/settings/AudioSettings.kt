@@ -15,9 +15,7 @@
 package com.exory550.player.fragments.settings
 
 import android.Manifest.permission.BLUETOOTH_CONNECT
-import android.content.Intent
 import android.content.pm.PackageManager.PERMISSION_GRANTED
-import android.media.audiofx.AudioEffect
 import android.os.Bundle
 import androidx.core.app.ActivityCompat
 import androidx.preference.Preference
@@ -35,12 +33,6 @@ import com.exory550.player.util.NavigationUtil
 class AudioSettings : AbsSettingsFragment() {
     override fun invalidateSettings() {
         val eqPreference: Preference? = findPreference(EQUALIZER)
-        if (!hasEqualizer()) {
-            eqPreference?.isEnabled = false
-            eqPreference?.summary = resources.getString(R.string.no_equalizer)
-        } else {
-            eqPreference?.isEnabled = true
-        }
         eqPreference?.setOnPreferenceClickListener {
             NavigationUtil.openEqualizer(requireActivity())
             true
@@ -64,14 +56,6 @@ class AudioSettings : AbsSettingsFragment() {
                 return@setOnPreferenceChangeListener true
             }
         }
-    }
-
-    private fun hasEqualizer(): Boolean {
-        val effects = Intent(AudioEffect.ACTION_DISPLAY_AUDIO_EFFECT_CONTROL_PANEL)
-
-        val pm = requireActivity().packageManager
-        val ri = pm.resolveActivity(effects, 0)
-        return ri != null
     }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {

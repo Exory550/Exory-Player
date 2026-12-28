@@ -3,7 +3,7 @@ name: Android CI
 on:
   workflow_dispatch:
   push:
-    branches: [ dev, retro-base ]
+    branches: [ dev, retro-base, equalizer ]
   pull_request:
     branches: [ dev ]
 

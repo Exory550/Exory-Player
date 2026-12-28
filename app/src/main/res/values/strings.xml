@@ -526,4 +526,20 @@
     <string name="try_retro_music_premium" translatable="false" />
     <string name="listing_files" translatable="false" />
 
+    <string name="equalizer_enable">Enable equalizer</string>
+    <string name="equalizer_bass">Bass</string>
+    <string name="equalizer_virtualizer">Virtualizer</string>
+    <string name="equalizer_note">When bands or bass are raised, the overall level is lowered a little to prevent distortion. Turn up the phone volume if needed. Virtualizer is most noticeable with headphones.</string>
+    <string-array name="equalizer_presets">
+        <item>Flat</item>
+        <item>Rock</item>
+        <item>Pop</item>
+        <item>Country</item>
+        <item>Jazz</item>
+        <item>Classical</item>
+        <item>Dance</item>
+        <item>Vocal</item>
+        <item>Bass</item>
+        <item>Custom</item>
+    </string-array>
 </resources>

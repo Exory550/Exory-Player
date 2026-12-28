@@ -8,6 +8,7 @@ import android.media.AudioManager
 import android.net.Uri
 import com.exory550.themehelper.util.VersionUtils
 import com.exory550.player.R
+import com.exory550.player.equalizer.EqualizerManager
 import com.exory550.player.extensions.showToast
 import com.exory550.player.model.Song
 import com.exory550.player.service.playback.Playback
@@ -137,9 +138,12 @@ class PlaybackManager(val context: Context) {
         playback?.release()
         playback = null
         closeAudioEffectSession()
+        EqualizerManager.release()
     }
 
     private fun openAudioEffectSession() {
+        // With our own equalizer on, external effect apps are not invited to the session
+        if (isLocalPlayback && EqualizerManager.attach(context, audioSessionId)) return
         val intent = Intent(AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION)
         intent.putExtra(AudioEffect.EXTRA_AUDIO_SESSION, audioSessionId)
         intent.putExtra(AudioEffect.EXTRA_PACKAGE_NAME, context.packageName)

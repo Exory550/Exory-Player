@@ -503,4 +503,20 @@
     <string name="scan_complete">Scan complete: %1$d media items found.</string>
     <string name="pref_save_last_directory_summary">When switching to folder view, restore last used directory</string>
     <string name="pref_save_last_directory_title">Save Last Directory</string>
+    <string name="equalizer_enable">Aktifkan equalizer</string>
+    <string name="equalizer_bass">Bass</string>
+    <string name="equalizer_virtualizer">Virtualizer</string>
+    <string name="equalizer_note">Saat frekuensi atau bass dinaikkan, level keseluruhan diturunkan sedikit agar suara tidak pecah. Naikkan volume HP bila perlu. Virtualizer paling terasa saat memakai headphone.</string>
+    <string-array name="equalizer_presets">
+        <item>Datar</item>
+        <item>Rock</item>
+        <item>Pop</item>
+        <item>Country</item>
+        <item>Jazz</item>
+        <item>Klasik</item>
+        <item>Dance</item>
+        <item>Vokal</item>
+        <item>Bass</item>
+        <item>Kustom</item>
+    </string-array>
 </resources>
