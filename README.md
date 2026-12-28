@@ -27,6 +27,10 @@
 
 Debug APKs are also attached to each successful run in [Actions](https://github.com/Exory550/Exory-Player/actions).
 
+## Support
+
+If you find this app useful, you can support it on [Saweria](https://saweria.co/exory).
+
 ## Credits
 
 Exory Player is a modified version of [Retro Music Player](https://github.com/RetroMusicPlayer/RetroMusicPlayer). Version 1.0.0 was based on [Metro](https://github.com/MuntashirAkon/Metro).
