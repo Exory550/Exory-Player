@@ -66,7 +66,7 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <com.exory550.player.views.BaselineGridTextView
+                <code.name.monkey.retromusic.views.BaselineGridTextView
                     android:id="@+id/artistTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -77,12 +77,12 @@
                     tools:ignore="MissingPrefix"
                     tools:text="Title" />
 
-                <com.exory550.player.views.BaselineGridTextView
+                <code.name.monkey.retromusic.views.BaselineGridTextView
                     android:id="@+id/text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingTop="4dp"
-                    android:textAppearance="@style/TextViewCaption"
+                    android:textAppearance="@style/TextViewSubtitle2"
                     android:textColor="?android:attr/textColorSecondary"
                     app:lineHeightHint="24sp"
                     tools:ignore="MissingPrefix"

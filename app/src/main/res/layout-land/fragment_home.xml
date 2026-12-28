@@ -17,7 +17,7 @@
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
 
-    <com.exory550.player.views.TopAppBarLayout
+    <code.name.monkey.retromusic.views.TopAppBarLayout
         android:id="@+id/appBarLayout"
         style="?appBarLayoutStyle"
         android:layout_width="match_parent"
@@ -40,7 +40,7 @@
             android:layout_height="wrap_content"
             android:transitionGroup="true">
 
-            <com.exory550.player.views.HomeImageLayout
+            <code.name.monkey.retromusic.views.HomeImageLayout
                 android:id="@+id/imageLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

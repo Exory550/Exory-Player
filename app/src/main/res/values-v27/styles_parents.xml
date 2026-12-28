@@ -14,15 +14,7 @@
 
 <resources>
 
-    <style name="Theme.ExoryPlayer.Base.Adaptive" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#2F80ED</item>
-        <item name="colorAccent">#2F80ED</item>
-        <item name="colorPrimaryContainer">#D6E4FF</item>
-        <item name="colorSecondaryContainer">#D6E4FF</item>
-        <item name="colorTertiaryContainer">#D6E4FF</item>
-        <item name="colorOnPrimaryContainer">#0A1F44</item>
-        <item name="colorOnSecondaryContainer">#0A1F44</item>
-        <item name="colorOnTertiaryContainer">#0A1F44</item>
+    <style name="Theme.RetroMusic.Base.Adaptive" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="toolbarPopupTheme">@style/ThemeOverlay.Material3.Light</item>
         <item name="roundSelector">@drawable/round_selector</item>
         <item name="rectSelector">@drawable/rect_selector</item>
@@ -35,15 +27,7 @@
         <item name="windowActionModeOverlay">true</item>
     </style>
 
-    <style name="Theme.ExoryPlayer.Base" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">#2F80ED</item>
-        <item name="colorAccent">#2F80ED</item>
-        <item name="colorPrimaryContainer">#1E3A66</item>
-        <item name="colorSecondaryContainer">#1E3A66</item>
-        <item name="colorTertiaryContainer">#1E3A66</item>
-        <item name="colorOnPrimaryContainer">#D6E4FF</item>
-        <item name="colorOnSecondaryContainer">#D6E4FF</item>
-        <item name="colorOnTertiaryContainer">#D6E4FF</item>
+    <style name="Theme.RetroMusic.Base" parent="Theme.Material3.Dark.NoActionBar">
         <item name="toolbarPopupTheme">@style/ThemeOverlay.Material3.Dark</item>
         <item name="roundSelector">@drawable/round_selector</item>
         <item name="rectSelector">@drawable/rect_selector</item>
@@ -59,15 +43,7 @@
         <item name="windowActionModeOverlay">true</item>
     </style>
 
-    <style name="Theme.ExoryPlayer.Base.Light" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">#2F80ED</item>
-        <item name="colorAccent">#2F80ED</item>
-        <item name="colorPrimaryContainer">#D6E4FF</item>
-        <item name="colorSecondaryContainer">#D6E4FF</item>
-        <item name="colorTertiaryContainer">#D6E4FF</item>
-        <item name="colorOnPrimaryContainer">#0A1F44</item>
-        <item name="colorOnSecondaryContainer">#0A1F44</item>
-        <item name="colorOnTertiaryContainer">#0A1F44</item>
+    <style name="Theme.RetroMusic.Base.Light" parent="Theme.Material3.Light.NoActionBar">
         <item name="roundSelector">@drawable/round_selector</item>
         <item name="rectSelector">@drawable/rect_selector</item>
         <item name="toolbarPopupTheme">@style/ThemeOverlay.Material3.Light</item>
