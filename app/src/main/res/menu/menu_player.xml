@@ -83,9 +83,10 @@
         android:title="@string/action_go_to_lyrics" />
     <item
         android:id="@+id/action_equalizer"
-        android:orderInCategory="13"
+        android:icon="@drawable/ic_equalizer"
+        android:orderInCategory="2"
         android:title="@string/equalizer"
-        app:showAsAction="never" />
+        app:showAsAction="always" />
     <item
         android:id="@+id/action_delete_from_device"
         android:orderInCategory="14"
