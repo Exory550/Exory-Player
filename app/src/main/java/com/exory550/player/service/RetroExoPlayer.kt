@@ -14,6 +14,8 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.ExoPlayer
 import com.exory550.player.R
+import com.exory550.player.equalizer.EqualizerManager
+import com.exory550.player.equalizer.SoundRenderersFactory
 import com.exory550.player.extensions.showToast
 import com.exory550.player.extensions.uri
 import com.exory550.player.model.Song
@@ -22,6 +24,7 @@ import com.exory550.player.util.PreferenceUtil.playbackPitch
 import com.exory550.player.util.PreferenceUtil.playbackSpeed
 import com.exory550.player.util.logE
 
+@OptIn(UnstableApi::class)
 class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.Listener {
     // Fix provided by : Zak (github: @arrhenius975, mail: zakariatalukdar123@gmail.com)
     // Definition and fix: Fix USB-C/Bluetooth audio routing by setting attributes at init
@@ -30,7 +33,7 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
         .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
         .build()
 
-    private var player: ExoPlayer = ExoPlayer.Builder(context)
+    private var player: ExoPlayer = ExoPlayer.Builder(context, SoundRenderersFactory(context))
         .setAudioAttributes(audioAttributes, false)
         .build()
     override var callbacks: PlaybackCallbacks? = null
@@ -42,6 +45,7 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
         private set
 
     init {
+        EqualizerManager.update(context)
         player.setWakeMode(C.WAKE_MODE_LOCAL)
     }
 
@@ -196,7 +200,6 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      *
      * @param sessionId The audio session ID
      */
-    @OptIn(UnstableApi::class)
     override fun setAudioSessionId(sessionId: Int): Boolean {
         return try {
             player.audioSessionId = sessionId
@@ -212,8 +215,7 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
      * @return The current audio session ID.
      */
     override val audioSessionId: Int
-        @OptIn(UnstableApi::class)
-        get() = player.audioSessionId
+            get() = player.audioSessionId
 
     override fun onPlaybackStateChanged(state: Int) {
         if (state == Player.STATE_ENDED) {
@@ -227,7 +229,7 @@ class RetroExoPlayer(context: Context) : AudioManagerPlayback(context), Player.L
         logE(error)
         isInitialized = false
         player.release()
-        player = ExoPlayer.Builder(context)
+        player = ExoPlayer.Builder(context, SoundRenderersFactory(context))
             .setAudioAttributes(audioAttributes, false)
             .build()
         player.setWakeMode(C.WAKE_MODE_LOCAL)

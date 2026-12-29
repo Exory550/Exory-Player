@@ -31,15 +31,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <TextView
-                android:id="@+id/unsupported"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:padding="32dp"
-                android:text="@string/no_equalizer"
-                android:visibility="gone" />
-
             <LinearLayout
                 android:id="@+id/content"
                 android:layout_width="match_parent"
@@ -53,6 +44,15 @@
                     android:layout_height="56dp"
                     android:text="@string/equalizer_enable"
                     android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/crossfadeWarning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="8dp"
+                    android:text="@string/equalizer_crossfade"
+                    android:textColor="?attr/colorError"
+                    android:visibility="gone" />
 
                 <HorizontalScrollView
                     android:layout_width="match_parent"
@@ -91,8 +91,8 @@
 
                     <com.exory550.player.equalizer.KnobView
                         android:id="@+id/bass"
-                        android:layout_width="140dp"
-                        android:layout_height="140dp"
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
                         android:contentDescription="@string/equalizer_bass" />
 
                     <TextView
@@ -110,14 +110,33 @@
 
                     <com.exory550.player.equalizer.KnobView
                         android:id="@+id/virtualizer"
-                        android:layout_width="140dp"
-                        android:layout_height="140dp"
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
                         android:contentDescription="@string/equalizer_virtualizer" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/equalizer_virtualizer" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <com.exory550.player.equalizer.KnobView
+                        android:id="@+id/volume"
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:contentDescription="@string/equalizer_volume" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/equalizer_volume" />
                 </LinearLayout>
                 </LinearLayout>
 

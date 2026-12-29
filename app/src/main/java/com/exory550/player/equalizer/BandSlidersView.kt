@@ -32,7 +32,7 @@ class BandSlidersView @JvmOverloads constructor(
     private val curve = Path()
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = context.textColorSecondary()
-        textSize = 12 * resources.displayMetrics.scaledDensity
+        textSize = 10 * resources.displayMetrics.scaledDensity
         textAlign = Paint.Align.CENTER
     }
 
@@ -82,15 +82,11 @@ class BandSlidersView @JvmOverloads constructor(
         paint.style = Paint.Style.FILL
         for (i in levels.indices) {
             val x = columnX(i)
-            canvas.drawCircle(x, levelY(levels[i]), 9 * density, paint)
+            canvas.drawCircle(x, levelY(levels[i]), 8 * density, paint)
             val db = levels[i] / 100f
-            canvas.drawText(String.format(Locale.getDefault(), "%+.0f dB", db), x, 14 * density, textPaint)
+            canvas.drawText(String.format(Locale.getDefault(), "%+.0f", db), x, 14 * density, textPaint)
             val hz = centersHz[i]
-            val label = if (hz >= 1000) {
-                String.format(Locale.getDefault(), "%.1f kHz", hz / 1000f)
-            } else {
-                "$hz Hz"
-            }
+            val label = if (hz >= 1000) "${hz / 1000}k" else "$hz"
             canvas.drawText(label, x, height - 6 * density, textPaint)
         }
     }

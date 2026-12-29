@@ -15,9 +15,15 @@ import com.exory550.player.databinding.ActivityEqualizerBinding
 import com.exory550.player.extensions.accentColor
 import com.exory550.player.extensions.drawAboveSystemBars
 import com.exory550.player.helper.MusicPlayerRemote
+import com.exory550.player.util.PreferenceUtil
 import com.google.android.material.chip.Chip
 
 class EqualizerActivity : AbsThemeActivity() {
+    private companion object {
+        /** Slider range in millibels: -12 to +12 dB. */
+        const val LIMIT = 1200
+    }
+
     private lateinit var binding: ActivityEqualizerBinding
     private lateinit var settings: EqualizerSettings
 
@@ -30,41 +36,40 @@ class EqualizerActivity : AbsThemeActivity() {
         binding.container.drawAboveSystemBars()
         settings = EqualizerSettings(this)
 
-        val info = EqualizerManager.deviceInfo(this)
-        if (info == null) {
-            binding.unsupported.isVisible = true
-            binding.content.isVisible = false
-            return
+        if (settings.levels.size != SoundEngine.BANDS_HZ.size) {
+            settings.levels = settings.preset.levels()
         }
-        if (settings.levels.size != info.centersHz.size) {
-            settings.levels = settings.preset.levelsFor(info.centersHz)
-        }
-        val limit = minOf(1000, info.maxLevel, -info.minLevel)
+        EqualizerManager.update(this)
 
         setUpSwitch()
-        setUpPresets(info, limit)
+        setUpPresets()
 
-        binding.bands.setBands(info.centersHz, settings.levels, limit)
+        binding.crossfadeWarning.isVisible = PreferenceUtil.crossFadeDuration > 0
+        binding.bands.setBands(SoundEngine.BANDS_HZ, settings.levels, LIMIT)
         binding.bands.onLevelsChanged = {
             settings.levels = it
             settings.preset = EqualizerPreset.CUSTOM
             checkPresetChip()
-            EqualizerManager.apply(this)
+            EqualizerManager.update(this)
         }
 
         binding.bass.value = settings.bass
         binding.bass.onValueChanged = {
             settings.bass = it
-            EqualizerManager.apply(this)
+            EqualizerManager.update(this)
         }
         binding.virtualizer.value = settings.virtualizer
         binding.virtualizer.onValueChanged = {
             settings.virtualizer = it
-            EqualizerManager.apply(this)
+            EqualizerManager.update(this)
+        }
+        binding.volume.value = settings.volume
+        binding.volume.onValueChanged = {
+            settings.volume = it
+            EqualizerManager.update(this)
         }
 
         updateEnabledState()
-        if (settings.enabled) attach()
     }
 
     private fun setUpSwitch() {
@@ -78,21 +83,16 @@ class EqualizerActivity : AbsThemeActivity() {
         binding.enable.isChecked = settings.enabled
         binding.enable.setOnCheckedChangeListener { _, checked ->
             settings.enabled = checked
+            EqualizerManager.update(this)
             updateEnabledState()
-            if (checked) {
-                attach()
-            } else {
-                EqualizerManager.apply(this)
-                notifyExternalEffects(AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION)
-            }
-        }
-    }
-
-    private fun attach() {
-        val sessionId = MusicPlayerRemote.audioSessionId
-        if (sessionId > 0 && EqualizerManager.attach(this, sessionId)) {
-            // Stops external equalizers so the sound is not processed twice
-            notifyExternalEffects(AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION)
+            // Keeps external equalizers from processing the same sound twice
+            notifyExternalEffects(
+                if (checked) {
+                    AudioEffect.ACTION_CLOSE_AUDIO_EFFECT_CONTROL_SESSION
+                } else {
+                    AudioEffect.ACTION_OPEN_AUDIO_EFFECT_CONTROL_SESSION
+                }
+            )
         }
     }
 
@@ -107,7 +107,7 @@ class EqualizerActivity : AbsThemeActivity() {
         )
     }
 
-    private fun setUpPresets(info: EqualizerInfo, limit: Int) {
+    private fun setUpPresets() {
         val names = resources.getStringArray(R.array.equalizer_presets)
         val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
         val accent = accentColor()
@@ -127,9 +127,9 @@ class EqualizerActivity : AbsThemeActivity() {
             chip.setOnClickListener {
                 settings.preset = preset
                 if (preset != EqualizerPreset.CUSTOM) {
-                    settings.levels = preset.levelsFor(info.centersHz)
-                    binding.bands.setBands(info.centersHz, settings.levels, limit)
-                    EqualizerManager.apply(this)
+                    settings.levels = preset.levels()
+                    binding.bands.setBands(SoundEngine.BANDS_HZ, settings.levels, LIMIT)
+                    EqualizerManager.update(this)
                 }
                 checkPresetChip()
             }
@@ -145,7 +145,7 @@ class EqualizerActivity : AbsThemeActivity() {
 
     private fun updateEnabledState() {
         val enabled = settings.enabled
-        val views = listOf(binding.bands, binding.bass, binding.virtualizer) +
+        val views = listOf(binding.bands, binding.bass, binding.virtualizer, binding.volume) +
                 (0 until binding.presets.childCount).map { binding.presets.getChildAt(it) }
         views.forEach {
             it.isEnabled = enabled

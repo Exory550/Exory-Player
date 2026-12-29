@@ -529,7 +529,9 @@
     <string name="equalizer_enable">Enable equalizer</string>
     <string name="equalizer_bass">Bass</string>
     <string name="equalizer_virtualizer">Virtualizer</string>
-    <string name="equalizer_note">When bands or bass are raised, the overall level is lowered a little to prevent distortion. Turn up the phone volume if needed. Virtualizer is most noticeable with headphones.</string>
+    <string name="equalizer_note">A limiter keeps loud parts from distorting. Very high values make music sound squashed. Virtualizer needs headphones or stereo speakers.</string>
+    <string name="equalizer_volume">Volume boost</string>
+    <string name="equalizer_crossfade">Turn off Crossfade (Settings > Audio) to use the equalizer.</string>
     <string-array name="equalizer_presets">
         <item>Flat</item>
         <item>Rock</item>
@@ -538,6 +540,7 @@
         <item>Jazz</item>
         <item>Classical</item>
         <item>Dance</item>
+        <item>DJ</item>
         <item>Vocal</item>
         <item>Bass</item>
         <item>Custom</item>

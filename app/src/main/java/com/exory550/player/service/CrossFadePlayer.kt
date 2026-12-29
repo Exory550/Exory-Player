@@ -55,16 +55,6 @@ class CrossFadePlayer(context: Context) : AudioManagerPlayback(context),
         player1.setWakeMode(context, PowerManager.PARTIAL_WAKE_LOCK)
         player2.setWakeMode(context, PowerManager.PARTIAL_WAKE_LOCK)
         currentPlayer = CurrentPlayer.PLAYER_ONE
-        shareAudioSession()
-    }
-
-    /** One session for both players, so audio effects also cover the crossfade. */
-    private fun shareAudioSession() {
-        try {
-            player2.audioSessionId = player1.audioSessionId
-        } catch (e: Exception) {
-            logE(e.toString())
-        }
     }
 
     override fun start(): Boolean {
@@ -294,7 +284,6 @@ class CrossFadePlayer(context: Context) : AudioManagerPlayback(context),
         mp?.release()
         player1 = MediaPlayer()
         player2 = MediaPlayer()
-        shareAudioSession()
         mIsInitialized = true
         mp?.setWakeMode(context, PowerManager.PARTIAL_WAKE_LOCK)
         context.showToast(R.string.unplayable_file)

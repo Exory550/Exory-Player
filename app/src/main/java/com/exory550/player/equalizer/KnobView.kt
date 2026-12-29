@@ -33,7 +33,7 @@ class KnobView @JvmOverloads constructor(
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = context.textColorPrimary()
-        textSize = 18 * resources.displayMetrics.scaledDensity
+        textSize = 16 * resources.displayMetrics.scaledDensity
         textAlign = Paint.Align.CENTER
     }
     private var startX = 0f

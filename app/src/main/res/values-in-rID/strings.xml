@@ -506,7 +506,9 @@
     <string name="equalizer_enable">Aktifkan equalizer</string>
     <string name="equalizer_bass">Bass</string>
     <string name="equalizer_virtualizer">Virtualizer</string>
-    <string name="equalizer_note">Saat frekuensi atau bass dinaikkan, level keseluruhan diturunkan sedikit agar suara tidak pecah. Naikkan volume HP bila perlu. Virtualizer paling terasa saat memakai headphone.</string>
+    <string name="equalizer_note">Pembatas menjaga bagian yang keras agar tidak pecah. Nilai sangat tinggi membuat musik terdengar padat. Virtualizer butuh headphone atau speaker stereo.</string>
+    <string name="equalizer_volume">Penguat volume</string>
+    <string name="equalizer_crossfade">Matikan Crossfade (Pengaturan > Audio) agar equalizer bekerja.</string>
     <string-array name="equalizer_presets">
         <item>Datar</item>
         <item>Rock</item>
@@ -515,6 +517,7 @@
         <item>Jazz</item>
         <item>Klasik</item>
         <item>Dance</item>
+        <item>DJ</item>
         <item>Vokal</item>
         <item>Bass</item>
         <item>Kustom</item>
