@@ -9,12 +9,17 @@ import android.view.MotionEvent
 import android.view.View
 import com.exory550.player.extensions.accentColor
 import com.exory550.player.extensions.textColorPrimary
+import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 
-/** A 0..100 knob. Drag up or right to raise it; a tap never makes it jump. */
+/**
+ * A 0..100 knob. Turn it with your finger: clockwise raises, anticlockwise lowers.
+ * It follows the movement from where the finger is, so a tap never makes it jump.
+ */
 class KnobView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
@@ -36,9 +41,8 @@ class KnobView @JvmOverloads constructor(
         textSize = 16 * resources.displayMetrics.scaledDensity
         textAlign = Paint.Align.CENTER
     }
-    private var startX = 0f
-    private var startY = 0f
-    private var startValue = 0
+    private var lastAngle: Double? = null
+    private var exactValue = 0f
 
     override fun onDraw(canvas: Canvas) {
         val cx = width / 2f
@@ -65,19 +69,34 @@ class KnobView @JvmOverloads constructor(
         canvas.drawText("$value%", cx, cy - (textPaint.ascent() + textPaint.descent()) / 2, textPaint)
     }
 
+    /** Angle of the finger around the centre, or null when too close to it to tell. */
+    private fun angleAt(x: Float, y: Float): Double? {
+        val dx = x - width / 2f
+        val dy = y - height / 2f
+        if (hypot(dx, dy) < 12 * density) return null
+        return Math.toDegrees(atan2(dy, dx).toDouble())
+    }
+
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (!isEnabled) return false
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
-                startX = event.x
-                startY = event.y
-                startValue = value
+                lastAngle = angleAt(event.x, event.y)
+                exactValue = value.toFloat()
                 parent.requestDisallowInterceptTouchEvent(true)
             }
             MotionEvent.ACTION_MOVE -> {
-                val distance = (event.x - startX) - (event.y - startY)
-                val newValue = (startValue + distance / (2 * density)).roundToInt().coerceIn(0, 100)
+                val angle = angleAt(event.x, event.y)
+                val previous = lastAngle
+                lastAngle = angle
+                if (angle == null || previous == null) return true
+                var turned = angle - previous
+                if (turned > 180) turned -= 360.0
+                if (turned < -180) turned += 360.0
+                // Two thirds of a full circle goes from 0 to 100
+                exactValue = (exactValue + (turned / 2.4).toFloat()).coerceIn(0f, 100f)
+                val newValue = exactValue.roundToInt()
                 if (newValue != value) {
                     value = newValue
                     onValueChanged(newValue)
