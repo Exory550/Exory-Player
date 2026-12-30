@@ -536,4 +536,15 @@
         <item>Pelangi</item>
         <item>Putih</item>
     </string-array>
+    <string name="equalizer_per_output">Atur terpisah per perangkat</string>
+    <string name="equalizer_editing">Sedang diatur: %1$s</string>
+    <string name="equalizer_save_preset">Simpan preset</string>
+    <string name="equalizer_preset_name">Nama preset</string>
+    <string name="equalizer_delete_preset">Hapus preset “%1$s”?</string>
+    <string name="equalizer_delete_hint">Tahan lama preset buatan sendiri untuk menghapus.</string>
+    <string-array name="equalizer_outputs">
+        <item>Speaker</item>
+        <item>Headphone kabel</item>
+        <item>Bluetooth</item>
+    </string-array>
 </resources>

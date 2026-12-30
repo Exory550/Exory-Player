@@ -559,4 +559,15 @@
         <item>Rainbow</item>
         <item>White</item>
     </string-array>
+    <string name="equalizer_per_output">Separate settings per output</string>
+    <string name="equalizer_editing">Now editing: %1$s</string>
+    <string name="equalizer_save_preset">Save preset</string>
+    <string name="equalizer_preset_name">Preset name</string>
+    <string name="equalizer_delete_preset">Delete preset “%1$s”?</string>
+    <string name="equalizer_delete_hint">Long press your own preset to delete it.</string>
+    <string-array name="equalizer_outputs">
+        <item>Speaker</item>
+        <item>Wired headphones</item>
+        <item>Bluetooth</item>
+    </string-array>
 </resources>
