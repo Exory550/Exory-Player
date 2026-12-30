@@ -15,8 +15,8 @@
 <resources>
 
     <style name="Theme.ExoryPlayer.Base.Adaptive" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">#2F80ED</item>
-        <item name="colorAccent">#2F80ED</item>
+        <item name="colorPrimary">#8B66E6</item>
+        <item name="colorAccent">#8B66E6</item>
         <item name="colorPrimaryContainer">#1E3A66</item>
         <item name="colorSecondaryContainer">#1E3A66</item>
         <item name="colorTertiaryContainer">#1E3A66</item>

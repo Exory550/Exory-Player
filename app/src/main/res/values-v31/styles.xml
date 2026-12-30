@@ -20,7 +20,7 @@
 
     <style name="Theme.ExoryPlayer.SplashScreen" parent="Theme.SplashScreen">
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">#FE9339</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#E3E9FF</item>
         <item name="android:windowSplashScreenAnimationDuration">1000</item>
     </style>
 </resources>
