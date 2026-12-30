@@ -20,9 +20,15 @@ class SpectrumView @JvmOverloads constructor(
     attrs: AttributeSet? = null
 ) : View(context, attrs) {
     private companion object {
-        const val BARS = 48
-        const val OPACITY = 190
-        const val FRAME_MS = 33L
+        const val BARS = 44
+
+        // Sizes in dp
+        const val BAR = 4f
+        const val GAP = 3f
+        const val MIN_HEIGHT = 4f
+        const val MAX_HEIGHT = 28f
+        const val CORNER = 2f
+        const val FRAME_MS = 16L
         const val IDLE_MS = 400L
     }
 
@@ -35,9 +41,12 @@ class SpectrumView @JvmOverloads constructor(
     private var lastPosition = -1L
 
     private val density = resources.displayMetrics.density
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        strokeCap = Paint.Cap.ROUND
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    // A thin dark edge gives contrast on light covers
+    private val edge = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        color = 0x73000000
     }
+    private val corner = CORNER * resources.displayMetrics.density
     private val accent = context.accentColor()
     private val path = Path()
     private var shader: Shader? = null
@@ -69,54 +78,61 @@ class SpectrumView @JvmOverloads constructor(
             shaderChoice = choice
             shaderWidth = width
             val colors = when (choice) {
-                1 -> intArrayOf(0xFF9C4DFF.toInt(), 0xFF1DE9B6.toInt())
+                1 -> null
                 2 -> intArrayOf(0xFFFF8A3D.toInt(), 0xFFFF4D9D.toInt())
                 3 -> intArrayOf(
                     0xFFFF5252.toInt(), 0xFFFFD740.toInt(), 0xFF69F0AE.toInt(),
                     0xFF40C4FF.toInt(), 0xFFB388FF.toInt()
                 )
                 4 -> intArrayOf(Color.WHITE, Color.WHITE)
-                else -> null
+                // Exory: purple, blue, teal
+                else -> intArrayOf(0xFF9875E8.toInt(), 0xFF568FEF.toInt(), 0xFF42C9BD.toInt())
             }
             shader = colors?.let {
-                LinearGradient(0f, 0f, width.toFloat(), 0f, it, null, Shader.TileMode.CLAMP)
+                val start = (width - totalWidth()) / 2
+                LinearGradient(start, 0f, start + totalWidth(), 0f, it, null, Shader.TileMode.CLAMP)
             }
         }
         return shader
     }
 
+    /** Distance from one bar to the next; shrinks only if the view is too narrow. */
+    private fun step() = minOf((BAR + GAP) * density, width.toFloat() / BARS)
+
+    private fun barWidth() = step() * BAR / (BAR + GAP)
+
+    private fun totalWidth() = step() * BARS - (step() - barWidth())
+
+    private fun left(i: Int) = (width - totalWidth()) / 2 + step() * i
+
+    private fun barHeight(i: Int) = (MIN_HEIGHT + (MAX_HEIGHT - MIN_HEIGHT) * shown[i]) * density
+
+    private val floor get() = height - 2 * density
+
+    private fun drawPill(canvas: Canvas, x: Float, top: Float, bottom: Float) {
+        val o = density * 0.75f
+        val w = barWidth()
+        canvas.drawRoundRect(x - o, top - o, x + w + o, bottom + o, corner, corner, edge)
+        canvas.drawRoundRect(x, top, x + w, bottom, corner, corner, paint)
+    }
+
     private fun drawBars(canvas: Canvas) {
-        val step = width.toFloat() / BARS
-        val bar = step * 0.65f
-        val bottom = height - bar
-        paint.style = Paint.Style.STROKE
-        paint.strokeCap = Paint.Cap.BUTT
-        paint.strokeWidth = bar
-        for (i in 0 until BARS) {
-            val x = step * (i + 0.5f)
-            canvas.drawLine(x, bottom, x, bottom - (height - 2 * bar) * shown[i], paint)
-        }
+        paint.style = Paint.Style.FILL
+        for (i in 0 until BARS) drawPill(canvas, left(i), floor - barHeight(i), floor)
     }
 
     private fun drawMirror(canvas: Canvas) {
-        val step = width.toFloat() / BARS
-        val bar = step * 0.65f
-        val middle = height / 2f
-        paint.style = Paint.Style.STROKE
-        paint.strokeCap = Paint.Cap.BUTT
-        paint.strokeWidth = bar
+        paint.style = Paint.Style.FILL
+        val middle = floor - MAX_HEIGHT * density / 2
         for (i in 0 until BARS) {
-            val x = step * (i + 0.5f)
-            val half = (middle - bar) * shown[i]
-            canvas.drawLine(x, middle - half, x, middle + half, paint)
+            val half = barHeight(i) / 2
+            drawPill(canvas, left(i), middle - half, middle + half)
         }
     }
 
     private fun drawWave(canvas: Canvas) {
-        val step = width.toFloat() / BARS
-        val bottom = height - 2 * density
-        fun x(i: Int) = step * (i + 0.5f)
-        fun y(i: Int) = bottom - (height - 6 * density) * shown[i]
+        fun x(i: Int) = left(i) + barWidth() / 2
+        fun y(i: Int) = floor - barHeight(i)
         path.reset()
         path.moveTo(x(0), y(0))
         for (i in 1 until BARS) {
@@ -127,24 +143,24 @@ class SpectrumView @JvmOverloads constructor(
         paint.strokeCap = Paint.Cap.ROUND
         paint.strokeWidth = 2 * density
         canvas.drawPath(path, paint)
-        path.lineTo(x(BARS - 1), bottom)
-        path.lineTo(x(0), bottom)
+        path.lineTo(x(BARS - 1), floor)
+        path.lineTo(x(0), floor)
         path.close()
         paint.style = Paint.Style.FILL
-        paint.alpha = 60
+        paint.alpha = 80
         canvas.drawPath(path, paint)
     }
 
     private fun drawDots(canvas: Canvas) {
-        val step = width.toFloat() / BARS
-        val radius = step * 0.32f
-        val gap = radius * 2.4f
-        val rows = ((height - 2 * radius) / gap).toInt() + 1
         paint.style = Paint.Style.FILL
+        val size = barWidth()
+        val pitch = size + GAP * density
+        val rows = (MAX_HEIGHT * density / pitch).toInt()
         for (i in 0 until BARS) {
             val lit = maxOf(1, (shown[i] * rows).roundToInt())
             for (row in 0 until lit) {
-                canvas.drawCircle(step * (i + 0.5f), height - radius - row * gap, radius, paint)
+                val bottom = floor - row * pitch
+                drawPill(canvas, left(i), bottom - size, bottom)
             }
         }
     }
@@ -168,18 +184,15 @@ class SpectrumView @JvmOverloads constructor(
         var moving = false
         for (i in 0 until BARS) {
             // Rise quickly, fall gently
-            shown[i] = if (target[i] > shown[i]) {
-                shown[i] + (target[i] - shown[i]) * 0.6f
-            } else {
-                maxOf(target[i], shown[i] - 0.05f)
-            }
-            if (shown[i] > 0.001f) moving = true
+            val speed = if (target[i] > shown[i]) 0.45f else 0.18f
+            shown[i] += (target[i] - shown[i]) * speed
+            if (shown[i] > 0.005f) moving = true
         }
 
         if (visible && moving) {
             paint.shader = shaderFor(settings.visualizerColor)
             paint.color = accent
-            paint.alpha = OPACITY
+            paint.alpha = 255
             when (settings.visualizerShape) {
                 1 -> drawMirror(canvas)
                 2 -> drawWave(canvas)

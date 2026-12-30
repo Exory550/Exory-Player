@@ -553,8 +553,8 @@
         <item>Dots</item>
     </string-array>
     <string-array name="visualizer_colors">
+        <item>Exory</item>
         <item>Theme color</item>
-        <item>Purple-teal</item>
         <item>Orange-pink</item>
         <item>Rainbow</item>
         <item>White</item>
