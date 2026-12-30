@@ -6,12 +6,14 @@ import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RadialGradient
 import android.graphics.Shader
 import android.util.AttributeSet
 import android.view.View
 import com.exory550.player.extensions.accentColor
 import com.exory550.player.helper.MusicPlayerRemote
 import com.exory550.player.util.PreferenceUtil
+import kotlin.math.pow
 import kotlin.math.roundToInt
 
 /** Spectrum bars over the album cover, moving with the music. */
@@ -23,10 +25,11 @@ class SpectrumView @JvmOverloads constructor(
         const val BARS = 44
 
         // Sizes in dp
-        const val BAR = 4f
-        const val GAP = 3f
-        const val MIN_HEIGHT = 4f
-        const val MAX_HEIGHT = 28f
+        const val BAR = 4.5f
+        const val GAP = 2.5f
+        const val DOT_GAP = 1.5f
+        const val MIN_HEIGHT = 5f
+        const val MAX_HEIGHT = 44f
         const val CORNER = 2f
         const val FRAME_MS = 16L
         const val IDLE_MS = 400L
@@ -39,6 +42,7 @@ class SpectrumView @JvmOverloads constructor(
     private val target = FloatArray(BARS)
     private val shown = FloatArray(BARS)
     private var lastPosition = -1L
+    private var recentPeak = 0f
 
     private val density = resources.displayMetrics.density
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -47,6 +51,8 @@ class SpectrumView @JvmOverloads constructor(
         color = 0x73000000
     }
     private val corner = CORNER * resources.displayMetrics.density
+    private val backdrop = Paint()
+    private var backdropHeight = 0
     private val accent = context.accentColor()
     private val path = Path()
     private var shader: Shader? = null
@@ -116,6 +122,23 @@ class SpectrumView @JvmOverloads constructor(
         canvas.drawRoundRect(x, top, x + w, bottom, corner, corner, paint)
     }
 
+    /** A soft shade behind the spectrum, fading out upwards and to the sides. */
+    private fun drawBackdrop(canvas: Canvas) {
+        if (height != backdropHeight) {
+            backdropHeight = height
+            backdrop.shader = RadialGradient(
+                0f, 0f, 1f,
+                intArrayOf(0xB0000000.toInt(), 0x80000000.toInt(), 0x00000000),
+                floatArrayOf(0f, 0.6f, 1f), Shader.TileMode.CLAMP
+            )
+        }
+        canvas.save()
+        canvas.translate(width / 2f, height * 0.6f)
+        canvas.scale(totalWidth() * 0.62f, height * 0.6f)
+        canvas.drawCircle(0f, 0f, 1f, backdrop)
+        canvas.restore()
+    }
+
     private fun drawBars(canvas: Canvas) {
         paint.style = Paint.Style.FILL
         for (i in 0 until BARS) drawPill(canvas, left(i), floor - barHeight(i), floor)
@@ -131,30 +154,34 @@ class SpectrumView @JvmOverloads constructor(
     }
 
     private fun drawWave(canvas: Canvas) {
-        fun x(i: Int) = left(i) + barWidth() / 2
-        fun y(i: Int) = floor - barHeight(i)
+        val points = BARS / 2
+        fun x(i: Int) = left(0) + totalWidth() * i / (points - 1)
+        fun y(i: Int): Float {
+            val level = maxOf(shown[2 * i], shown[2 * i + 1]).pow(1.6f)
+            return floor - (MIN_HEIGHT + (MAX_HEIGHT - MIN_HEIGHT) * level) * density
+        }
         path.reset()
         path.moveTo(x(0), y(0))
-        for (i in 1 until BARS) {
+        for (i in 1 until points) {
             val middle = (x(i - 1) + x(i)) / 2
             path.cubicTo(middle, y(i - 1), middle, y(i), x(i), y(i))
         }
         paint.style = Paint.Style.STROKE
         paint.strokeCap = Paint.Cap.ROUND
-        paint.strokeWidth = 2 * density
+        paint.strokeWidth = 3 * density
         canvas.drawPath(path, paint)
-        path.lineTo(x(BARS - 1), floor)
+        path.lineTo(x(points - 1), floor)
         path.lineTo(x(0), floor)
         path.close()
         paint.style = Paint.Style.FILL
-        paint.alpha = 80
+        paint.alpha = 130
         canvas.drawPath(path, paint)
     }
 
     private fun drawDots(canvas: Canvas) {
         paint.style = Paint.Style.FILL
         val size = barWidth()
-        val pitch = size + GAP * density
+        val pitch = size + DOT_GAP * density
         val rows = (MAX_HEIGHT * density / pitch).toInt()
         for (i in 0 until BARS) {
             val lit = maxOf(1, (shown[i] * rows).roundToInt())
@@ -179,17 +206,26 @@ class SpectrumView @JvmOverloads constructor(
             shown.copyInto(target)
             if (position == 0L) target.fill(0f)
         }
+        val fresh = position != lastPosition
         lastPosition = position
+        if (fresh && playing) {
+            var peak = 0f
+            for (level in target) peak = maxOf(peak, level)
+            recentPeak = maxOf(peak, recentPeak * 0.99f)
+            val boost = 1f / recentPeak.coerceIn(0.55f, 1f)
+            for (i in 0 until BARS) target[i] = minOf(1f, target[i] * boost)
+        }
 
         var moving = false
         for (i in 0 until BARS) {
             // Rise quickly, fall gently
-            val speed = if (target[i] > shown[i]) 0.45f else 0.18f
+            val speed = if (target[i] > shown[i]) 0.65f else 0.25f
             shown[i] += (target[i] - shown[i]) * speed
             if (shown[i] > 0.005f) moving = true
         }
 
         if (visible && moving) {
+            drawBackdrop(canvas)
             paint.shader = shaderFor(settings.visualizerColor)
             paint.color = accent
             paint.alpha = 255
