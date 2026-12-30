@@ -38,6 +38,11 @@ class EqualizerSettings(context: Context) {
             .split(",").mapNotNull { it.toIntOrNull() }.toIntArray()
         set(value) = prefs.edit { putString("levels", value.joinToString(",")) }
 
+    /** Spectrum bars on the player screen. Works with the equalizer off too. */
+    var visualizer: Boolean
+        get() = prefs.getBoolean("visualizer", true)
+        set(value) = prefs.edit { putBoolean("visualizer", value) }
+
     /** 0..100 */
     var bass: Int
         get() = prefs.getInt("bass", 0)

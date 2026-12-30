@@ -530,6 +530,7 @@
     <string name="equalizer_bass">Bass</string>
     <string name="equalizer_virtualizer">Virtualizer</string>
     <string name="equalizer_note">A limiter keeps loud parts from distorting. Very high values make music sound squashed. Virtualizer needs headphones or stereo speakers.</string>
+    <string name="equalizer_visualizer">Spectrum visualizer on player</string>
     <string name="equalizer_volume">Volume boost</string>
     <string name="equalizer_crossfade">Turn off Crossfade (Settings > Audio) to use the equalizer.</string>
     <string-array name="equalizer_presets">

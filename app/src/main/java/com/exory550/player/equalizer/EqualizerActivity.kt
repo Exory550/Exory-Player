@@ -6,6 +6,7 @@ import android.media.audiofx.AudioEffect
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
+import androidx.appcompat.widget.SwitchCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.isVisible
 import com.exory550.themehelper.util.ToolbarContentTintHelper
@@ -72,14 +73,23 @@ class EqualizerActivity : AbsThemeActivity() {
         updateEnabledState()
     }
 
-    private fun setUpSwitch() {
+    private fun tintSwitch(view: SwitchCompat) {
         val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
         val accent = accentColor()
-        binding.enable.thumbTintList = ColorStateList(states, intArrayOf(accent, 0xFFBDBDBD.toInt()))
-        binding.enable.trackTintList = ColorStateList(
+        view.thumbTintList = ColorStateList(states, intArrayOf(accent, 0xFFBDBDBD.toInt()))
+        view.trackTintList = ColorStateList(
             states,
             intArrayOf(ColorUtils.setAlphaComponent(accent, 110), 0x66888888)
         )
+    }
+
+    private fun setUpSwitch() {
+        tintSwitch(binding.enable)
+        tintSwitch(binding.showVisualizer)
+        binding.showVisualizer.isChecked = settings.visualizer
+        binding.showVisualizer.setOnCheckedChangeListener { _, checked ->
+            settings.visualizer = checked
+        }
         binding.enable.isChecked = settings.enabled
         binding.enable.setOnCheckedChangeListener { _, checked ->
             settings.enabled = checked

@@ -507,6 +507,7 @@
     <string name="equalizer_bass">Bass</string>
     <string name="equalizer_virtualizer">Virtualizer</string>
     <string name="equalizer_note">Pembatas menjaga bagian yang keras agar tidak pecah. Nilai sangat tinggi membuat musik terdengar padat. Virtualizer butuh headphone atau speaker stereo.</string>
+    <string name="equalizer_visualizer">Visualizer spektrum di pemutar</string>
     <string name="equalizer_volume">Penguat volume</string>
     <string name="equalizer_crossfade">Matikan Crossfade (Pengaturan > Audio) agar equalizer bekerja.</string>
     <string-array name="equalizer_presets">

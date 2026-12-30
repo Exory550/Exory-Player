@@ -56,10 +56,12 @@ class SoundProcessor : BaseAudioProcessor() {
             }
         }
         output.flip()
+        SpectrumTap.write(output, rate, channels)
     }
 
     override fun onFlush() {
         engine?.reset()
+        SpectrumTap.reset()
     }
 }
 
@@ -75,6 +77,19 @@ class SoundRenderersFactory(context: Context) : DefaultRenderersFactory(context)
             .setEnableFloatOutput(enableFloatOutput)
             .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
             .setAudioProcessors(arrayOf<AudioProcessor>(SoundProcessor()))
+            .setAudioTrackBufferSizeProvider(bufferSizeProvider())
             .build()
+    }
+
+    /** The default buffer size, noted so the visualizer can stay in step with the sound. */
+    private fun bufferSizeProvider() = DefaultAudioSink.AudioTrackBufferSizeProvider {
+            minBufferSize, encoding, outputMode, frameSize, sampleRate, bitrate, maxSpeed ->
+        val size = DefaultAudioSink.AudioTrackBufferSizeProvider.DEFAULT.getBufferSizeInBytes(
+            minBufferSize, encoding, outputMode, frameSize, sampleRate, bitrate, maxSpeed
+        )
+        if (frameSize > 0 && sampleRate > 0) {
+            SpectrumTap.bufferMs = (size.toLong() * 1000 / frameSize / sampleRate).toInt()
+        }
+        size
     }
 }
