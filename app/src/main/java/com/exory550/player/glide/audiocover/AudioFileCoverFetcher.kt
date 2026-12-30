@@ -13,33 +13,18 @@
  */
 package com.exory550.player.glide.audiocover
 
-import android.media.MediaMetadataRetriever
+import com.exory550.player.App
 import com.bumptech.glide.Priority
 import com.bumptech.glide.load.DataSource
 import com.bumptech.glide.load.data.DataFetcher
-import java.io.ByteArrayInputStream
-import java.io.FileNotFoundException
 import java.io.IOException
 import java.io.InputStream
 
 class AudioFileCoverFetcher(private val model: AudioFileCover) : DataFetcher<InputStream> {
     private var stream: InputStream? = null
     override fun loadData(priority: Priority, callback: DataFetcher.DataCallback<in InputStream>) {
-        val retriever = MediaMetadataRetriever()
-        try {
-            retriever.setDataSource(model.filePath)
-            val picture = retriever.embeddedPicture
-            stream = if (picture != null) {
-                ByteArrayInputStream(picture)
-            } else {
-                AudioFileCoverUtils.fallback(model.filePath)
-            }
-            callback.onDataReady(stream)
-        } catch (e: FileNotFoundException) {
-            callback.onLoadFailed(e)
-        } finally {
-            retriever.release()
-        }
+        stream = openLocalCover(App.getContext(), model.filePath, model.albumId)
+        callback.onDataReady(stream)
     }
 
     override fun cleanup() {

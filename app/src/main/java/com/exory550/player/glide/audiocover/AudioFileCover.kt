@@ -15,7 +15,7 @@ package com.exory550.player.glide.audiocover
 
 /** @author Karim Abou Zeid (kabouzeid)
  */
-class AudioFileCover(val filePath: String) {
+class AudioFileCover(val filePath: String, val albumId: Long = -1) {
     override fun hashCode(): Int {
         return filePath.hashCode()
     }

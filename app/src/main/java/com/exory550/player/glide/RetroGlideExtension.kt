@@ -59,7 +59,7 @@ object RetroGlideExtension {
 
     private fun getSongModel(song: Song, ignoreMediaStore: Boolean): Any {
         return if (ignoreMediaStore) {
-            AudioFileCover(song.data)
+            AudioFileCover(song.data, song.albumId)
         } else {
             getMediaStoreAlbumCoverUri(song.albumId)
         }
