@@ -44,13 +44,21 @@ object SpectrumTap {
         written = count
     }
 
-    /** Copies the samples that are being heard about now. */
+    /**
+     * Copies a block centred on what is being heard now. The player processes
+     * audio before it is heard, so the second half of the block is already there.
+     */
     fun read(out: FloatArray): Boolean {
+        val total = written
         val behind = minOf((rate.toLong() * bufferMs / 1000), (SIZE / 2).toLong())
-        val end = written - behind
-        if (end < out.size) return false
+        val heard = total - behind
+        if (heard <= 0) return false
+        val end = minOf(total, heard + out.size / 2)
         val start = end - out.size
-        for (i in out.indices) out[i] = ring[((start + i) % SIZE).toInt()]
+        for (i in out.indices) {
+            val index = start + i
+            out[i] = if (index < 0) 0f else ring[(index % SIZE).toInt()]
+        }
         return true
     }
 }

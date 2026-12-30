@@ -546,4 +546,17 @@
         <item>Bass</item>
         <item>Custom</item>
     </string-array>
+    <string-array name="visualizer_shapes">
+        <item>Bars</item>
+        <item>Mirror</item>
+        <item>Wave</item>
+        <item>Dots</item>
+    </string-array>
+    <string-array name="visualizer_colors">
+        <item>Theme color</item>
+        <item>Purple-teal</item>
+        <item>Orange-pink</item>
+        <item>Rainbow</item>
+        <item>White</item>
+    </string-array>
 </resources>

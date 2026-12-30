@@ -523,4 +523,17 @@
         <item>Bass</item>
         <item>Kustom</item>
     </string-array>
+    <string-array name="visualizer_shapes">
+        <item>Batang</item>
+        <item>Cermin</item>
+        <item>Gelombang</item>
+        <item>Titik</item>
+    </string-array>
+    <string-array name="visualizer_colors">
+        <item>Warna tema</item>
+        <item>Ungu-toska</item>
+        <item>Oranye-pink</item>
+        <item>Pelangi</item>
+        <item>Putih</item>
+    </string-array>
 </resources>

@@ -43,6 +43,14 @@ class EqualizerSettings(context: Context) {
         get() = prefs.getBoolean("visualizer", true)
         set(value) = prefs.edit { putBoolean("visualizer", value) }
 
+    var visualizerShape: Int
+        get() = prefs.getInt("visualizer_shape", 0)
+        set(value) = prefs.edit { putInt("visualizer_shape", value) }
+
+    var visualizerColor: Int
+        get() = prefs.getInt("visualizer_color", 0)
+        set(value) = prefs.edit { putInt("visualizer_color", value) }
+
     /** 0..100 */
     var bass: Int
         get() = prefs.getInt("bass", 0)

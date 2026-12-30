@@ -18,6 +18,7 @@ import com.exory550.player.extensions.drawAboveSystemBars
 import com.exory550.player.helper.MusicPlayerRemote
 import com.exory550.player.util.PreferenceUtil
 import com.google.android.material.chip.Chip
+import com.google.android.material.chip.ChipGroup
 
 class EqualizerActivity : AbsThemeActivity() {
     private companion object {
@@ -44,6 +45,12 @@ class EqualizerActivity : AbsThemeActivity() {
 
         setUpSwitch()
         setUpPresets()
+        setUpChoices(binding.visualizerShapes, R.array.visualizer_shapes, settings.visualizerShape) {
+            settings.visualizerShape = it
+        }
+        setUpChoices(binding.visualizerColors, R.array.visualizer_colors, settings.visualizerColor) {
+            settings.visualizerColor = it
+        }
 
         binding.crossfadeWarning.isVisible = PreferenceUtil.crossFadeDuration > 0
         binding.bands.setBands(SoundEngine.BANDS_HZ, settings.levels, LIMIT)
@@ -117,23 +124,42 @@ class EqualizerActivity : AbsThemeActivity() {
         )
     }
 
-    private fun setUpPresets() {
-        val names = resources.getStringArray(R.array.equalizer_presets)
+    private fun createChip(label: String): Chip {
         val states = arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf())
         val accent = accentColor()
+        val chip = Chip(this)
+        chip.id = View.generateViewId()
+        chip.text = label
+        chip.isCheckable = true
+        chip.isCheckedIconVisible = false
+        chip.chipBackgroundColor = ColorStateList(
+            states,
+            intArrayOf(ColorUtils.setAlphaComponent(accent, 90), 0x00000000)
+        )
+        chip.chipStrokeColor = ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, 140))
+        chip.chipStrokeWidth = resources.displayMetrics.density
+        return chip
+    }
+
+    private fun setUpChoices(
+        group: ChipGroup,
+        namesId: Int,
+        selected: Int,
+        onSelected: (Int) -> Unit
+    ) {
+        resources.getStringArray(namesId).forEachIndexed { index, name ->
+            val chip = createChip(name)
+            chip.setOnClickListener { onSelected(index) }
+            group.addView(chip)
+            if (index == selected) group.check(chip.id)
+        }
+    }
+
+    private fun setUpPresets() {
+        val names = resources.getStringArray(R.array.equalizer_presets)
         EqualizerPreset.entries.forEach { preset ->
-            val chip = Chip(this)
-            chip.id = View.generateViewId()
+            val chip = createChip(names[preset.ordinal])
             chip.tag = preset
-            chip.text = names[preset.ordinal]
-            chip.isCheckable = true
-            chip.isCheckedIconVisible = false
-            chip.chipBackgroundColor = ColorStateList(
-                states,
-                intArrayOf(ColorUtils.setAlphaComponent(accent, 90), 0x00000000)
-            )
-            chip.chipStrokeColor = ColorStateList.valueOf(ColorUtils.setAlphaComponent(accent, 140))
-            chip.chipStrokeWidth = resources.displayMetrics.density
             chip.setOnClickListener {
                 settings.preset = preset
                 if (preset != EqualizerPreset.CUSTOM) {
