@@ -41,9 +41,12 @@ class App : Application() {
         // default theme
         if (!ThemeStore.isConfigured(this, 3)) {
             ThemeStore.editTheme(this)
-                .accentColor(android.graphics.Color.parseColor("#2F80ED"))
+                .accentColor(EXORY_ACCENT)
                 .coloredNavigationBar(true)
                 .commit()
+        } else if (ThemeStore.prefs(this).getInt("accent_color", 0) == OLD_ACCENT) {
+            // Moves installs still on the previous default blue to the Exory purple
+            ThemeStore.editTheme(this).accentColor(EXORY_ACCENT).commit()
         }
         wallpaperAccentManager.init()
 
@@ -65,6 +68,9 @@ class App : Application() {
     }
 
     companion object {
+        private const val EXORY_ACCENT = 0xFF8B66E6.toInt()
+        private const val OLD_ACCENT = 0xFF2F80ED.toInt()
+
         private var instance: App? = null
 
         fun getContext(): App {
