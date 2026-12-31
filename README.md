@@ -27,10 +27,6 @@
 
 Debug APKs are also attached to each successful run in [Actions](https://github.com/Exory550/Exory-Player/actions).
 
-## Support
-
-If you find this app useful, you can support it on [Saweria](https://saweria.co/exory) or [SociaBuzz](https://sociabuzz.com/exory/tribe).
-
 ## Credits
 
 Exory Player is a modified version of [Retro Music Player](https://github.com/RetroMusicPlayer/RetroMusicPlayer). Version 1.0.0 was based on [Metro](https://github.com/MuntashirAkon/Metro).
@@ -46,3 +42,12 @@ Parts of this app were developed with the help of Claude, an AI assistant by Ant
 ## License
 
 [GPL-3.0](LICENSE.md)
+
+## Support the project
+
+If you find this project useful, you can support its development. Thank you!
+
+- [SociaBuzz](https://sociabuzz.com/exory/tribe)
+- [Saweria](https://saweria.co/exory)
+
+Donations are voluntary and unlock no extra features.
