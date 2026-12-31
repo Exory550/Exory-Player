@@ -7,6 +7,7 @@ import kotlin.math.exp
 import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
+import kotlin.math.tanh
 
 /** What the user has set. Immutable, so the audio thread can read it safely. */
 class SoundParams(
@@ -90,6 +91,10 @@ class SoundEngine(private val rate: Int, private val channels: Int) {
         val BANDS_HZ = intArrayOf(31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000)
         private const val BLOCK = 64
         private const val CEILING = 0.97f
+
+        /** Loud parts above this level are rounded off when the volume is boosted. */
+        private const val KNEE = 0.5f
+        private const val MAX_BOOST_DB = 15f
     }
 
     // Values in use. They glide towards the requested ones, so nothing clicks.
@@ -161,11 +166,20 @@ class SoundEngine(private val rate: Int, private val channels: Int) {
             }
         }
         width = glide(width, if (on) params.virtualizer else 0f, 0.03f)
-        val nextBoost = glide(boostDb, if (on) params.volume * 12f else 0f, 0.3f)
+        val nextBoost = glide(boostDb, if (on) params.volume * MAX_BOOST_DB else 0f, 0.3f)
         if (nextBoost != boostDb) {
             boostDb = nextBoost
             preGain = 10f.pow(boostDb / 20f)
         }
+    }
+
+    /** Rounds off peaks above the knee; [amount] fades the effect in. */
+    private fun saturate(x: Float, amount: Float): Float {
+        val level = abs(x)
+        if (level <= KNEE) return x
+        val room = CEILING - KNEE
+        val rounded = KNEE + room * tanh((level - KNEE) / room)
+        return x + amount * ((if (x < 0f) -rounded else rounded) - x)
     }
 
     /** Processes one frame (one sample per channel) in place. Samples are -1..1. */
@@ -204,6 +218,8 @@ class SoundEngine(private val rate: Int, private val channels: Int) {
         var peak = 0f
         for (c in 0 until channels) {
             frame[c] *= preGain
+            // Raises the average level, which a limiter alone cannot do
+            if (boostDb > 0f) frame[c] = saturate(frame[c], minOf(1f, boostDb / 6f))
             peak = maxOf(peak, abs(frame[c]))
         }
         if (peak >= envelope) {

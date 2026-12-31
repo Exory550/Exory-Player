@@ -77,3 +77,7 @@
 -keep class com.google.gson.reflect.TypeToken
 -keep class * extends com.google.gson.reflect.TypeToken
 -keep public class * implements java.lang.reflect.Type
+
+# Cover art went missing only in the minified release build: keep these whole
+-keep class com.exory550.player.** { *; }
+-keep class com.bumptech.glide.** { *; }
