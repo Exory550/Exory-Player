@@ -29,7 +29,7 @@ Debug APKs are also attached to each successful run in [Actions](https://github.
 
 ## Support
 
-If you find this app useful, you can support it on [Saweria](https://saweria.co/exory).
+If you find this app useful, you can support it on [Saweria](https://saweria.co/exory) or [SociaBuzz](https://sociabuzz.com/exory/tribe).
 
 ## Credits
 
